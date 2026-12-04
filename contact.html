@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ka">
 <head>
@@ -17,6 +16,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/motion.css">
 </head>
 
 <body>
@@ -161,10 +161,58 @@
 
     <script src="js/config.js"></script>
     <script src="js/main.js"></script>
-    <link rel="stylesheet" href="css/motion.css">
     <script>document.documentElement.classList.add("js")</script>
     <script src="js/motion.js" defer></script>
 
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+      (function () {
+        emailjs.init({ publicKey: "ZnJaqL0xa_XUP7CsW" });
+
+        const form = document.getElementById("cf");
+        const status = document.getElementById("st");
+        const submitBtn = form.querySelector('button[type="submit"]');
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const isEn = document.documentElement.lang === "en";
+          const originalBtnText = submitBtn.textContent;
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = isEn ? "Sending..." : "იგზავნება...";
+          status.textContent = "";
+
+          const params = {
+            name: form.name.value.trim(),
+            email: form.email.value.trim(),
+            title: form.subject.value.trim() || (isEn ? "General inquiry" : "ზოგადი შეკითხვა"),
+            message: form.body.value.trim()
+          };
+
+          Promise.all([
+            emailjs.send("service_7dfzh11", "template_lw7j549", params),
+            emailjs.send("service_7dfzh11", "template_lgbakyd", params)
+          ])
+            .then(function () {
+              status.textContent = isEn
+                ? "Message sent! I'll get back to you soon."
+                : "შეტყობინება გაიგზავნა! მალე დაგიკავშირდებით.";
+              form.reset();
+            })
+            .catch(function (err) {
+              console.error("EmailJS error:", err);
+              status.textContent = isEn
+                ? "Failed to send. Please try again or email directly."
+                : "გაგზავნა ვერ მოხერხდა. სცადეთ თავიდან ან მომწერეთ ელ. ფოსტაზე.";
+            })
+            .finally(function () {
+              submitBtn.disabled = false;
+              submitBtn.textContent = originalBtnText;
+            });
+        });
+      })();
+    </script>
 
 </body>
 </html>
