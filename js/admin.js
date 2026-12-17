@@ -31,6 +31,27 @@ const LABELS = {
     content: 'სრული ტექსტი'
 };
 
+const CATEGORIES = {
+    news: [
+        { value: 'stem', label: 'STEM' },
+        { value: 'robotics', label: 'რობოტიკა' },
+        { value: 'general', label: 'ზოგადი' }
+    ],
+    projects: [
+        { value: 'games', label: '🎮 საგანმანათლებლო თამაშები' },
+        { value: 'robotics', label: '🤖 რობოტიკა' },
+        { value: 'steam', label: '⚙️ STEAM' },
+        { value: 'digital', label: '💻 ციფრული რესურსები' },
+        { value: 'teachers', label: '📚 მასწავლებლებისთვის' }
+    ]
+};
+
+const getCategoryLabel = (table, value) => {
+    const found = (CATEGORIES[table] || []).find(c => c.value === value);
+    return found ? found.label : (value || '');
+};
+
+
 
 /* =====================================================
    HELPERS
@@ -334,7 +355,7 @@ async function listView(table) {
                     ${esc(row.title_ka || row.title_en)}
 
                     <small>
-                        ${esc(row.category || '')}
+                        ${esc(getCategoryLabel(table, row.category))}
                         ${row.status ? ' · ' + esc(row.status === 'published' ? 'გამოქვეყნებული' : 'მონახაზი') : ''}
                     </small>
                 </span>
@@ -531,6 +552,10 @@ async function openForm(table, id = null) {
             `;
 
         /* ---------- Main form ---------- */
+            const categoryOptions = CATEGORIES[table]
+        .map(c => `<option value="${c.value}">${c.label}</option>`)
+        .join('');
+
 
         $('#app').innerHTML = `
             <form class="f" id="ef">
@@ -563,14 +588,13 @@ async function openForm(table, id = null) {
                 </div>
 
                 <label>
-                    კლუბი
+                    ${table === 'projects' ? 'კატეგორია' : 'კლუბი'}
 
                     <select name="category">
-                        <option value="stem">STEM</option>
-                        <option value="robotics">რობოტიკა</option>
-                        <option value="general">ზოგადი</option>
+                        ${categoryOptions}
                     </select>
                 </label>
+
 
                 ${extraFields}
 
@@ -611,7 +635,10 @@ async function openForm(table, id = null) {
 
         const form = $('#ef');
 
-        form.elements.category.value = row.category || 'general';
+        const defaultCategory = table === 'projects' ? 'games' : 'general';
+        form.elements.category.value = row.category || defaultCategory;
+
+        
 
         if (form.elements.status) {
             form.elements.status.value = row.status || 'draft';

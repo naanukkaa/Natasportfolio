@@ -38,6 +38,7 @@
                     <li><a href="robotics.html" data-i="rob"></a></li>
                     <li><a href="projects.html" data-i="proj"></a></li>
                     <li><a href="news.html" data-i="news"></a></li>
+                    <li><a href="about.html" data-i="about"></a></li>
                     <li><a href="contact.html" aria-current="page" data-i="contact"></a></li>
                     <li>
                         <button class="lang" type="button" aria-label="Change language"></button>
@@ -52,9 +53,9 @@
 
         <section class="page">
             <div class="wrap">
-                <h1 data-en="Contact">კონტაქტი</h1>
-                <p data-en="Contact me using the form below.">
-                    დამიკავშირდით ქვემოთ მოცემული ფორმის საშუალებით.
+                <h1 data-en="Let's Collaborate!">ვითანამშრომლოთ!</h1>
+                <p data-en="Have an interesting educational idea? Want to run a joint project, share experience, or plan a training? I would love to hear your ideas and suggestions.">
+                    გაქვთ საინტერესო საგანმანათლებლო იდეა? გსურთ ერთობლივი პროექტის განხორციელება, გამოცდილების გაზიარება ან ტრენინგის დაგეგმვა? სიამოვნებით მოვისმენ თქვენს იდეებს და შემოთავაზებებს.
                 </p>
             </div>
         </section>
@@ -87,12 +88,16 @@
                     </label>
 
                     <label>
-                        <span data-en="Subject">თემა</span>
-                        <input
-                            type="text"
-                            name="subject"
-                            maxlength="200"
-                        >
+                        <span data-en="Topic">თემა</span>
+                        <select name="subject" required>
+                            <option value="" disabled selected data-en="Choose a topic">აირჩიეთ თემა</option>
+                            <option value="თანამშრომლობა" data-en="Collaboration">თანამშრომლობა</option>
+                            <option value="ტრენინგი" data-en="Training">ტრენინგი</option>
+                            <option value="სასწავლო რესურსები" data-en="Learning Resources">სასწავლო რესურსები</option>
+                            <option value="კლუბების საქმიანობა" data-en="Club Activities">კლუბების საქმიანობა</option>
+                            <option value="უკუკავშირი" data-en="Feedback">უკუკავშირი</option>
+                            <option value="სხვა" data-en="Other">სხვა</option>
+                        </select>
                     </label>
 
                     <label>
@@ -129,20 +134,20 @@
 
                     <p>
                         WhatsApp:
-                        <a href="https://wa.me/+995577621727" target="_blank" rel="noopener noreferrer">
+                        <a href="https://wa.me/995577621727" target="_blank" rel="noopener noreferrer">
                             +995 577 62 17 27
                         </a>
                     </p>
 
-                    <p data-en="Email:">
-                        ელ. ფოსტა:
+                    <p>
+                        <span data-en="Email:">ელ. ფოსტა:</span>
                         <a href="mailto:nata.gelitashvili@gmail.com">
                             nata.gelitashvili@gmail.com
                         </a>
                     </p>
 
-                    <p data-en="Phone:">
-                        საკონტაქტო ნომერი:
+                    <p>
+                        <span data-en="Phone:">საკონტაქტო ნომერი:</span>
                         <a href="tel:+995577621727">
                             +995 577 62 17 27
                         </a>
@@ -156,7 +161,10 @@
     </main>
 
     <footer>
-        <div class="wrap" data-i="rights"></div>
+        <div class="wrap footer-content">
+            <a class="logo" href="index.html"><div data-i="mainfooter"></div></a>
+            <div data-i="brandSub"></div>
+        </div>
     </footer>
 
     <script src="js/config.js"></script>

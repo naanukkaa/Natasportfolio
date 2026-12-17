@@ -32,11 +32,11 @@
             <nav aria-label="Main navigation">
                 <ul>
                     <li><a href="index.html" data-i="home"></a></li>
-                    <li><a href="about.html" data-i="about"></a></li>
                     <li><a href="stem.html" data-i="stem"></a></li>
                     <li><a href="robotics.html" data-i="rob"></a></li>
                     <li><a href="projects.html" aria-current="page" data-i="proj"></a></li>
                     <li><a href="news.html" data-i="news"></a></li>
+                    <li><a href="about.html" data-i="about"></a></li>
                     <li><a href="contact.html" data-i="contact"></a></li>
                     <li>
                         <button class="lang" type="button" aria-label="Change language"></button>
@@ -67,12 +67,24 @@
                         ყველა
                     </button>
 
-                    <button type="button" data-f="stem">
-                        STEM
+                    <button type="button" data-f="games" data-en="🎮 Educational Games">
+                        🎮 საგანმანათლებლო თამაშები
                     </button>
 
-                    <button type="button" data-f="robotics">
-                        Robotics
+                    <button type="button" data-f="robotics" data-en="🤖 Robotics">
+                        🤖 რობოტიკა
+                    </button>
+
+                    <button type="button" data-f="steam" data-en="⚙️ STEAM">
+                        ⚙️ STEAM
+                    </button>
+
+                    <button type="button" data-f="digital" data-en="💻 Digital Resources">
+                        💻 ციფრული რესურსები
+                    </button>
+
+                    <button type="button" data-f="teachers" data-en="📚 For Teachers">
+                        📚 მასწავლებლებისთვის
                     </button>
 
                 </div>
@@ -84,8 +96,11 @@
 
     </main>
 
-    <footer>
-        <div class="wrap" data-i="rights"></div>
+       <footer>
+        <div class="wrap footer-content">
+            <a class="logo" href="index.html"><div data-i="mainfooter"></div></a>
+            <div data-i="brandSub"></div>
+        </div>
     </footer>
 
     <script src="js/config.js"></script>

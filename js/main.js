@@ -11,30 +11,32 @@ const T = {
         rob: "რობოტიკის კლუბი",
         proj: "პროექტები",
         news: "სიახლეები",
+        about: "ჩემ შესახებ",
         contact: "კონტაქტი",
 
-        h1a: "განათლება,",
-        h1b: "ტექნოლოგიები",
-        h1c: "და ინოვაცია",
+        h1a: "ვიკვლევთ,",
+        h1b: "ვქმნით,",
+        h1c: "ვსწავლობთ!",
 
-        page1: "განათლება / ტექნოლოგია / ინოვაცია",
+        page1: "განათლება / ტექნოლოგია / შემოქმედება",
 
         section1: "01 / გამოცდილება",
         section2: "02 / სწავლა და აღმოჩენა",
         section3: "03 / სიახლეები",
 
-        sub: "ნატალია გელიტაშვილი — ტექნოლოგიების მასწავლებელი, STEM და რობოტიკის კლუბების ხელმძღვანელი.",
+        sub: "მე ვარ ნატალია გელიტაშვილი, კომპიუტერული ტექნოლოგიების მასწავლებელი და ტრენერი. ვქმნი ინტერაქტიულ სასწავლო რესურსებს, ვხელმძღვანელობ STEAM-ისა და რობოტიკის კლუბებს და მოსწავლეებთან ერთად ვაქცევ იდეებს რეალურ პროექტებად.",
 
         b1: "კონტაქტი",
         b2: "პროექტები",
         photo: "აქ განთავსდება ნატალიას ფოტო (STEM მაისურით)",
 
         s1: "წელი განათლების სფეროში",
-        s2: "წელი ტექნოლოგიების სწავლებაში",
-        s3: "წელი მათემატიკის სწავლებაში",
-        s4: "კლუბი: STEM და რობოტიკა",
+        s2: "წელი კომპიუტერული ტექნოლოგიების სწავლების გამოცდილება",
+        s3: "წელი მათემატიკის სწავლების გამოცდილება",
+        s4: "საგანმანათლებლო კლუბი",
 
-        intro: "მასწავლებელი, რომელიც ტექნოლოგიებს სწავლების ნაწილად აქცევს",
+        intro: "ცნობისმოყვარეობიდან აღმოჩენამდე",
+        intro2: "ჩემი გზა განათლებაში",
 
         g79: "VII-IX კლასები",
         g46: "IV-VI კლასები",
@@ -49,12 +51,15 @@ const T = {
         error: "შეცდომა. გთხოვთ, სცადოთ თავიდან.",
         notConfigured: "სერვისი ჯერ არ არის გამართული.",
 
-        stemdesc: "ქიმია · ტექნოლოგია · ინჟინერია · მათემატიკა",
+        stemdesc: "ქიმია · ტექნოლოგია · ინჟინერია · ხელოვნება · მათემატიკა",
         robotdesc: "დიზაინი · ინჟინერია · რობოტიკა",
-        view: "გაიცანით კლუბი ↗"
+        view: "გაიცანით კლუბი ↗",
+        
+        mainfooter: "ტექნოლოგიკა.",
+        brandSub: "ნატალია გელიტაშვილის საგანმანათლებლო სივრცე",
     },
 
-    en: {
+      en: {
         maintitle: "NATALIA GELITASHVILI",
         home: "Home",
         stem: "STEM Club",
@@ -63,28 +68,29 @@ const T = {
         news: "News",
         contact: "Contact",
 
-        h1a: "Education,",
-        h1b: "Technology",
-        h1c: "& Innovation",
-        
-        page1: "EDUCATION / TECHNOLOGY / INNOVATION",
-        
+        h1a: "We Explore,",
+        h1b: "We Create,",
+        h1c: "We Learn!",
+
+        page1: "EDUCATION / TECHNOLOGY / CREATIVITY",
+
         section1: "01 / EXPERIENCE",
         section2: "02 / LEARNING & DISCOVERY",
-        section3: "03 / UPDATES",
+        section3: "03 / NEWS",
 
-        sub: "Natalia Gelitashvili — Technology Teacher, STEM and Robotics Club Mentor.",
+        sub: "I am Natalia Gelitashvili, a Computer Technology teacher and trainer. I create interactive learning resources, lead STEAM and Robotics clubs, and turn ideas into real projects together with my students.",
 
-        b1: "Contact Me",
-        b2: "View Projects",
+        b1: "Contact",
+        b2: "Projects",
         photo: "Natalia's photo (in her STEM shirt) goes here",
 
-        s1: "years of teaching experience",
-        s2: "years teaching technology",
+        s1: "years in education",
+        s2: "years teaching computer technology",
         s3: "years teaching mathematics",
-        s4: "clubs: STEM and Robotics",
+        s4: "educational clubs",
 
-        intro: "A teacher who incorporates technology into teaching",
+        intro: "From curiosity to discovery",
+        intro2: "My journey in education",
 
         g79: "Grades VII-IX",
         g46: "Grades IV-VI",
@@ -95,13 +101,16 @@ const T = {
 
         rights: "© Natalia Gelitashvili",
 
-        sent: "Your message was sent successfully.",
-        error: "An error occurred. Please try again.",
+        sent: "Message sent successfully.",
+        error: "Error. Please try again.",
         notConfigured: "The service is not configured yet.",
 
-        stemdesc: "SCIENCE · TECHNOLOGY · ENGINEERING · MATHEMATICS",
+        stemdesc: "CHEMISTRY · TECHNOLOGY · ENGINEERING · ART · MATHEMATICS",
         robotdesc: "DESIGN · ENGINEERING · ROBOTICS",
-        view: "Explore club ↗"
+        view: "Explore club ↗",
+        
+        mainfooter: "TECHNOLOGIC.",
+        brandSub: "by Natalia Gelitashvili",
     }
 };
 
