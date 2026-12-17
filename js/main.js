@@ -219,7 +219,7 @@ if ("IntersectionObserver" in window) {
             }
         });
     }, {
-        threshold: 0.2
+        threshold: 0.05
     });
 
     document.querySelectorAll(".reveal").forEach(element => {
@@ -340,11 +340,13 @@ function createCard(item, url) {
 async function loadList(element, table, filters, url) {
     if (!element) return;
 
-    const isProjects = table === "projects";
+    // Safely destroy Slick BEFORE wiping innerHTML (prevents crash on language switch)
+    if (window.jQuery && $(element).hasClass("slick-initialized")) {
+        $(element).slick("unslick");
+    }
 
-    const emptyMessage = isProjects
-        ? T[lang].emptyProjects
-        : T[lang].empty;
+    const isProjects = table === "projects";
+    const emptyMessage = isProjects ? T[lang].emptyProjects : T[lang].empty;
 
     element.innerHTML = `<p class="note">${emptyMessage}</p>`;
 
@@ -368,12 +370,17 @@ async function loadList(element, table, filters, url) {
             return createCard(item, `${url}${encodeURIComponent(item.id)}`);
         }).join("");
 
+        // Only turn #news into a slider on the homepage (.latest-section)
+        if (element.id === "news" && element.closest(".latest-section")) {
+            initNewsSlider();
+        }
+
     } catch (error) {
         console.error(error);
-
         element.innerHTML = `<p class="note">${emptyMessage}</p>`;
     }
 }
+
 
 function loadNews() {
     const box = document.getElementById("news");
@@ -436,40 +443,75 @@ async function loadArticle() {
             "";
 
         const category = article.category || "";
+        const gallery = Array.isArray(article.gallery) ? article.gallery.filter(Boolean) : [];
 
         box.innerHTML = `
-            <time>${esc(formatDate(article.published_at))}</time>
-
-            ${category
-                ? `<span class="badge ${esc(category)}" style="position:static;display:inline-block">
-                    ${esc(category.toUpperCase())}
-                </span>`
-                : ""
-            }
-
-            <h2>${esc(title)}</h2>
-
             ${article.main_image
-                ? `<img src="${esc(article.main_image)}" alt="">`
+                ? `<div class="art-hero">
+                    <img src="${esc(article.main_image)}" alt="${esc(title)}">
+                </div>`
                 : ""
             }
 
-            <p>${esc(content).replace(/\n/g, "<br>")}</p>
+            <div class="art-content">
+                <div class="art-meta">
+                    <time>${esc(formatDate(article.published_at))}</time>
+                    ${category
+                        ? `<span class="badge ${esc(category)}">${esc(category.toUpperCase())}</span>`
+                        : ""
+                    }
+                </div>
 
-            ${(Array.isArray(article.gallery) ? article.gallery : [])
-                .map(image => `
-                    <img loading="lazy" src="${esc(image)}" alt="">
-                `)
-                .join("")
+                <h2>${esc(title)}</h2>
+
+                <div class="art-body">
+                    <p>${esc(content).replace(/\n/g, "<br>")}</p>
+                </div>
+            </div>
+
+            ${gallery.length > 0
+                ? `<div class="art-gallery">
+                    <div class="gallery-thumbs" role="list">
+                        ${gallery.map((image, index) => `
+                            <button
+                                type="button"
+                                class="gallery-thumb ${index === 0 ? "active" : ""}"
+                                data-src="${esc(image)}"
+                                aria-label="View photo ${index + 1}"
+                            >
+                                <img loading="lazy" src="${esc(image)}" alt="">
+                            </button>
+                        `).join("")}
+                    </div>
+
+                    <div class="gallery-stage">
+                        <img id="gallery-main" src="${esc(gallery[0])}" alt="${esc(title)}">
+                    </div>
+                </div>`
+                : ""
             }
         `;
 
+        // Wire up thumbnail clicks to swap the full-size preview
+        const mainImg = box.querySelector("#gallery-main");
+        const thumbs = box.querySelectorAll(".gallery-thumb");
+
+        if (mainImg && thumbs.length) {
+            thumbs.forEach(thumb => {
+                thumb.addEventListener("click", () => {
+                    mainImg.src = thumb.dataset.src;
+                    thumbs.forEach(t => t.classList.remove("active"));
+                    thumb.classList.add("active");
+                });
+            });
+        }
+
     } catch (error) {
         console.error(error);
-
         box.innerHTML = `<p class="note">${T[lang].empty}</p>`;
     }
 }
+
 
 
 // ========================================
@@ -566,6 +608,55 @@ if (contactForm) {
     });
 }
 
+    function initNewsSlider() {
+    const $news = $('#news');
+
+    // Prevent double-init crash if cards get re-rendered (e.g., language switch)
+    if ($news.hasClass('slick-initialized')) {
+        $news.slick('unslick');
+    }
+
+    $news.slick({
+        dots: true,
+        arrows: true,
+        infinite: true,
+        speed: 400,
+        slidesToShow: 3,       // Must be odd for centerMode
+        slidesToScroll: 1,     // Smooth 1-by-1 autoplay
+        centerMode: true,
+        centerPadding: '60px',
+        autoplay: true,
+        autoplaySpeed: 2500,   // 2000ms is slightly frantic for reading headlines
+        pauseOnHover: true,    // Don't rip a card away while someone is reading it
+        responsive: [
+            {
+                breakpoint: 1024,
+                settings: {
+                    slidesToShow: 3,
+                    centerPadding: '0'
+                }
+            },
+            {
+                breakpoint: 768,
+                settings: {
+                    arrows: false,
+                    slidesToShow: 1,
+                    centerMode: true,
+                    centerPadding: '0'
+                }
+            },
+            {
+                breakpoint: 480,
+                settings: {
+                    arrows: false,
+                    slidesToShow: 1,
+                    centerMode: true,
+                    centerPadding: '0'
+                }
+            }
+        ]
+    });
+}
 
 // ========================================
 // INITIALIZE WEBSITE

@@ -365,48 +365,84 @@ h2 {
 
 
 /* NEWS */
-.latest-section{
-    margin-top: -90px;
+.latest-section {
+    margin-top: -40px; /* -90px is too aggressive and risks overlapping previous content */
+    padding-bottom: 40px;
 }
+
+/* Strip grid — Slick needs block display */
 .news {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 28px;
-    margin-top: 10px;
+    margin-top: 32px;
 }
 
-.card {
-    border: 1px solid var(--line);
-    background: #fff;
-    transition: .3s;
+/* Homepage slider override — Slick needs block display */
+.latest-section .news {
+    display: block;
+    margin-top: 16px;
 }
 
-.card:hover {
-    transform: translateY(-4px);
-    border-color: var(--navy);
+/* Responsive grid for tablet & mobile */
+@media (max-width: 960px) {
+    .news {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
-.card .img {
-    aspect-ratio: 4 / 3;
-    background: var(--soft);
-    position: relative;
-    overflow: hidden;
+@media (max-width: 600px) {
+    .news {
+        grid-template-columns: 1fr;
+    }
 }
 
-.card .img img {
-    width: 100%;
+/* Space between slides + room for hover lift */
+.news .slick-list {
+    padding-top: 12px !important;
+    padding-bottom: 16px !important;
+    margin: 0 -12px;
+}
+
+/* Force all cards in a row to match height */
+.news .slick-track {
+    display: flex !important;
+}
+
+.news .slick-slide {
+    height: inherit !important;
+    padding: 0 12px;
+    opacity: 0.7;
+    transform: scale(0.9);
+    filter: grayscale(100%);
+    transition: transform 0.4s ease, filter 0.4s ease, opacity 0.4s ease;
+}
+
+.news .slick-slide.slick-center {
+    opacity: 1;
+    transform: scale(1);
+    filter: grayscale(0%);
+    z-index: 2;
+}
+
+.news .slick-slide:not(.slick-center):hover {
+    opacity: 0.9;
+    filter: grayscale(30%);
+}
+
+.news .slick-slide > div {
     height: 100%;
-    object-fit: cover;
 }
 
 .badge {
     position: absolute;
     top: 10px;
     left: 10px;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     color: #fff;
-    padding: 3px 9px;
+    padding: 4px 10px;
+    letter-spacing: 0.03em;
 }
 
 .badge.stem {
@@ -421,18 +457,83 @@ h2 {
     background: var(--char);
 }
 
+/* Fix Slick default dot/arrow spacing */
+.news .slick-dots {
+    bottom: -28px;
+}
+.card {
+    height: 540px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #fff;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--navy);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* TOP HALF: Strictly 270px */
+.card .img {
+    width: 100%;
+    height: 270px !important;
+    min-height: 270px;
+    max-height: 270px;
+    flex: 0 0 270px;
+    aspect-ratio: auto !important;
+    background: var(--soft);
+    position: relative;
+    overflow: hidden;
+}
+
+.card .img img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* BOTTOM HALF: Strictly 270px */
 .card .tx {
+    width: 100%;
+    height: 270px !important;
+    flex: 0 0 270px;
     padding: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--char);
+    background: #fff;
 }
 
 .card time {
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .card h3 {
     font-size: 1.15rem;
-    margin: 6px 0;
+    line-height: 1.35;
+    margin: 8px 0 10px;
+    color: var(--navy);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card p {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 
@@ -596,28 +697,171 @@ h2 {
 /* ARTICLES / PROJECTS */
 
 .art {
-    max-width: 760px;
+    max-width: 100%;
 }
 
-.art img {
-    margin: 20px 0;
+/* 1. Main Image: Full width, natural shape (zero cropping) */
+/* 1. Full-bleed Main Image (breaks out of .wrap) */
+.art-hero {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-top: -110px; /* Pulls it flush against the dark header section above */
+    margin-bottom: 48px;
+    height: clamp(320px, 65vh, 600px); /* Matches your ~588px ruler target */
+    overflow: hidden;
+}
+
+.art-hero img {
     width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    margin: 0;
+}
+
+/* 2. Text Section: Full container width */
+.art-content {
+    max-width: 100%;
+    margin: 0 0 56px;
+}
+
+.art-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.art-meta time {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.art-meta .badge {
+    position: static;
+    display: inline-block;
+}
+
+.art-content h2 {
+    max-width: 100%;
+    margin-bottom: 24px;
+}
+
+.art-body p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--char);
+}
+
+/* 3. Bottom Gallery: Vertical Thumbs + Clean Stage (no gray box) */
+.art-gallery {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 28px;
+    height: 560px;
+    border-top: 1px solid var(--line);
+    padding-top: 40px;
+    align-items: start;
+}
+
+.gallery-thumbs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.gallery-thumbs::-webkit-scrollbar {
+    width: 5px;
+}
+
+.gallery-thumbs::-webkit-scrollbar-thumb {
+    background: var(--line);
+}
+
+.gallery-thumb {
+    flex: 0 0 auto;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    border: 2px solid transparent;
+    background: var(--soft);
+    cursor: pointer;
+    overflow: hidden;
+    opacity: 0.55;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.gallery-thumb:hover {
+    opacity: 0.9;
+}
+
+.gallery-thumb.active {
+    opacity: 1;
+    border-color: var(--navy);
+}
+
+.gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    margin: 0;
+}
+
+.gallery-stage {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.gallery-stage img {
+    width: auto;
     height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+    margin: 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Mobile: Stage on top, horizontal scroll thumbs underneath */
+@media (max-width: 768px) {
+    .art-gallery {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .gallery-stage {
+        order: 1;
+        height: 360px;
+    }
+
+    .gallery-thumbs {
+        order: 2;
+        height: auto;
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-right: 0;
+        padding-bottom: 6px;
+    }
+
+    .gallery-thumb {
+        width: 110px;
+    }
 }
 
 ul.plain {
     padding-left: 20px;
 }
 
-
-/* FOOTER */
-
-footer {
-    background: var(--navy);
-    color: #fff;
-    padding: 50px 0;
-    font-size: 15px;
-}
 
 
 /* SCROLL REVEAL */
@@ -740,4 +984,28 @@ p, small, li, label, time, nav a, .btn, .badge, .tag, .note,
 .lang, .filters button, .form input, .form textarea, .form button,
 .hero p, .page p {
   font-family: "Mersad",system-ui, sans-serif;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--navy);
+    color: #fff;
+    padding: 50px 0;
+    font-size: 15px;
+}
+ 
+/* SCROLL REVEAL */
+ 
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: .8s;
+}
+
+ 
+
+.reveal.in {
+    opacity: 1;
+    transform: none;
 }
