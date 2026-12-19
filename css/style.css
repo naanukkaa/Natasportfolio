@@ -1143,3 +1143,8 @@ footer {
 #resources {
     scroll-margin-top: 85px;
 }
+
+.badge.steam { background: linear-gradient(90deg, var(--so), var(--sb)); }
+.badge.games { background: var(--navy2); }
+.badge.digital { background: var(--navy); }
+.badge.teachers { background: var(--rp); }

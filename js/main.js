@@ -23,6 +23,7 @@ const T = {
         section1: "01 / გამოცდილება",
         section2: "02 / სწავლა და აღმოჩენა",
         section3: "03 / სიახლეები",
+        clubs: "ჩვენი კლუბები",
 
         sub: "მე ვარ ნატალია გელიტაშვილი, კომპიუტერული ტექნოლოგიების მასწავლებელი და ტრენერი. ვქმნი ინტერაქტიულ სასწავლო რესურსებს, ვხელმძღვანელობ STEAM-ისა და რობოტიკის კლუბებს და მოსწავლეებთან ერთად ვაქცევ იდეებს რეალურ პროექტებად.",
 
@@ -77,6 +78,7 @@ const T = {
         section1: "01 / EXPERIENCE",
         section2: "02 / LEARNING & DISCOVERY",
         section3: "03 / NEWS",
+        clubs: "Our Clubs",
 
         sub: "I am Natalia Gelitashvili, a Computer Technology teacher and trainer. I create interactive learning resources, lead STEAM and Robotics clubs, and turn ideas into real projects together with my students.",
 
