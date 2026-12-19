@@ -14,8 +14,8 @@ const T = {
         about: "ჩემს შესახებ",
         contact: "კონტაქტი",
         roboticsTitle: "რობოტიკა",
-        stem: "STEAM",
-        robotics: "რობოტიკა",
+        stemfilter: "STEAM",
+        roboticsfilter: "რობოტიკა",
 
         h1a: "ვიკვლევთ,",
         h1b: "ვქმნით,",
