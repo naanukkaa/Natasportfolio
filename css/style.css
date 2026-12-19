@@ -2955,3 +2955,10 @@ section[id] {
     }
 
 }
+
+@media (min-width: 720px) and (max-width: 768px) {
+    .art-gallery .gallery-thumbs,
+    .art-gallery .gallery-stage {
+        order: 0;
+    }
+}
