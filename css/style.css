@@ -2962,3 +2962,58 @@ section[id] {
         order: 0;
     }
 }
+
+
+/* =========================================================
+   WEBSPROUT CREDIT (FOOTER)
+========================================================= */
+.websprout-bar {
+    width: 100%;
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.websprout-credit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(250, 248, 243, 0.6);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.websprout-logo {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    opacity: 0.9;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.websprout-credit strong {
+    font-weight: 600;
+    color: rgba(250, 248, 243, 0.9);
+    letter-spacing: 0.02em;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 0px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.websprout-credit:hover {
+    color: rgba(250, 248, 243, 0.85);
+}
+
+.websprout-credit:hover .websprout-logo {
+    opacity: 1;
+    transform: scale(1.06);
+}
+
+.websprout-credit:hover strong {
+    color: #4ade80;
+    border-bottom-color: #4ade80;
+}

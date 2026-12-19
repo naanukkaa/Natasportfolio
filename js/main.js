@@ -69,7 +69,8 @@ const T = {
         view: "გაიცანით კლუბი ↗",
 
         mainfooter: "ტექნოლოგიკა.",
-        brandSub: "ნატალია გელიტაშვილის საგანმანათლებლო სივრცე"
+        brandSub: "ნატალია გელიტაშვილის საგანმანათლებლო სივრცე",
+        madeBy: "ვებსაიტი დაამზადა"
     },
 
     en: {
@@ -82,8 +83,9 @@ const T = {
         about: "About Me",
         contact: "Contact",
         roboticsTitle: "Robotics",
-        stem: "STEAM",
-        robotics: "Robotics",
+        stemfilter: "STEAM",
+        roboticsfilter: "Robotics",
+
 
         h1a: "We Explore,",
         h1b: "We Create,",
@@ -137,7 +139,8 @@ const T = {
         view: "Explore club ↗",
 
         mainfooter: "TECHNOLOGIC.",
-        brandSub: "by Natalia Gelitashvili"
+        brandSub: "by Natalia Gelitashvili",
+        madeBy: "Website by"
     }
 };
 
@@ -1159,6 +1162,30 @@ function initNewsSlider() {
 
     });
 
+}
+
+// =========================================================
+// WEBSPROUT FOOTER CREDIT
+// =========================================================
+const footerContainer =
+    document.querySelector("footer .footer-bottom") ||
+    document.querySelector("footer > div") ||
+    document.querySelector("footer");
+
+if (footerContainer && !document.querySelector(".websprout-bar")) {
+    const bar = document.createElement("div");
+    bar.className = "websprout-bar";
+    bar.innerHTML = `
+        <a href="https://www.facebook.com/profile.php?id=61586914179596"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="websprout-credit">
+            <span data-i="madeBy">ვებსაიტი დაამზადა</span>
+            <img src="photos/logo.png" alt="WebSprout" class="websprout-logo">
+            <strong>WebSprout</strong>
+        </a>
+    `;
+    footerContainer.appendChild(bar);
 }
 
 
