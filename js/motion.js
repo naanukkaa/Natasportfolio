@@ -399,7 +399,7 @@
     const hero = d.querySelector(".hero");
 
     if (hero) {
-        const s = "EDUCATION ✦ TECHNOLOGY ✦ INNOVATION ✦ STEM ✦ ROBOTICS ✦ ";
+        const s = "EDUCATION ✦ TECHNOLOGY ✦ INNOVATION ✦ STEAM ✦ ROBOTICS ✦ ";
 
         const m = d.createElement("div");
 

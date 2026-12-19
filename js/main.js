@@ -7,11 +7,11 @@ const T = {
     ka: {
         maintitle: "ნატალია გელიტაშვილი",
         home: "მთავარი",
-        stem: "STEM კლუბი",
+        stem: "STEAM კლუბი",
         rob: "რობოტიკის კლუბი",
         proj: "პროექტები",
         news: "სიახლეები",
-        about: "ჩემ შესახებ",
+        about: "ჩემს შესახებ",
         contact: "კონტაქტი",
 
         h1a: "ვიკვლევთ,",
@@ -28,7 +28,7 @@ const T = {
 
         b1: "კონტაქტი",
         b2: "პროექტები",
-        photo: "აქ განთავსდება ნატალიას ფოტო (STEM მაისურით)",
+        photo: "აქ განთავსდება ნატალიას ფოტო (STEAM მაისურით)",
 
         s1: "წელი განათლების სფეროში",
         s2: "წელი კომპიუტერული ტექნოლოგიების სწავლების გამოცდილება",
@@ -51,7 +51,7 @@ const T = {
         error: "შეცდომა. გთხოვთ, სცადოთ თავიდან.",
         notConfigured: "სერვისი ჯერ არ არის გამართული.",
 
-        stemdesc: "ქიმია · ტექნოლოგია · ინჟინერია · ხელოვნება · მათემატიკა",
+        stemdesc: "მეცნიერება · ტექნოლოგია · ინჟინერია · ხელოვნება · მათემატიკა",
         robotdesc: "დიზაინი · ინჟინერია · რობოტიკა",
         view: "გაიცანით კლუბი ↗",
         
@@ -62,7 +62,7 @@ const T = {
       en: {
         maintitle: "NATALIA GELITASHVILI",
         home: "Home",
-        stem: "STEM Club",
+        stem: "STEAM Club",
         rob: "Robotics Club",
         proj: "Projects",
         news: "News",
@@ -82,7 +82,7 @@ const T = {
 
         b1: "Contact",
         b2: "Projects",
-        photo: "Natalia's photo (in her STEM shirt) goes here",
+        photo: "Natalia's photo (in her STEAM shirt) goes here",
 
         s1: "years in education",
         s2: "years teaching computer technology",
@@ -105,7 +105,7 @@ const T = {
         error: "Error. Please try again.",
         notConfigured: "The service is not configured yet.",
 
-        stemdesc: "CHEMISTRY · TECHNOLOGY · ENGINEERING · ART · MATHEMATICS",
+        stemdesc: "SCIENCE · TECHNOLOGY · ENGINEERING · ART · MATHEMATICS",
         robotdesc: "DESIGN · ENGINEERING · ROBOTICS",
         view: "Explore club ↗",
         
@@ -626,7 +626,7 @@ if (contactForm) {
     }
 
     $news.slick({
-        dots: true,
+        dots: false,
         arrows: true,
         infinite: true,
         speed: 400,

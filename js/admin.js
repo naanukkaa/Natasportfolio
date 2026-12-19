@@ -299,7 +299,7 @@ async function home() {
 
                 <div>
                     <b>${stem}</b>
-                    STEM სიახლე
+                    STEAM სიახლე
                 </div>
 
                 <div>
@@ -974,7 +974,7 @@ async function gallery() {
 
                     <input
                         name="cap"
-                        placeholder="მაგალითად: STEM კლუბის შეხვედრა"
+                        placeholder="მაგალითად: STEAM კლუბის შეხვედრა"
                     >
                 </label>
 
@@ -982,7 +982,7 @@ async function gallery() {
                     კლუბი
 
                     <select name="c">
-                        <option value="stem">STEM</option>
+                        <option value="stem">STEAM</option>
                         <option value="robotics">რობოტიკა</option>
                         <option value="general">ზოგადი</option>
                     </select>
