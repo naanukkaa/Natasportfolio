@@ -111,7 +111,7 @@ const T = {
         latest: "Latest news",
         loading: "Loading news…",
         loadingProjects: "Loading projects…",
-        empty: "No news have been published in this category yet.",
+        empty: "No news has been published in this category yet.",
         emptyProjects: "No projects have been published in this category yet.",
         loadError: "Could not load the news.",
         loadProjectsError: "Could not load the projects.",
