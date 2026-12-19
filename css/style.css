@@ -1148,3 +1148,9 @@ footer {
 .badge.games { background: var(--navy2); }
 .badge.digital { background: var(--navy); }
 .badge.teachers { background: var(--rp); }
+
+@media (max-width: 400px) {
+    .contact-page h1 {
+        font-size: 1.7rem;
+    }
+}
