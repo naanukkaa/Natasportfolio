@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ka"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>თამაში | ტექნოლოგიკა</title>
+<style>body{margin:0;background:#101d32;color:white;font:16px system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}nav{padding:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#8fdaff}iframe{width:100%;border:none;flex:1;min-height:0}</style>
+<nav><a href="projects.html?category=games">← თამაშები</a><a id="direct" target="_blank" rel="noopener" hidden>ცალკე გახსნა ↗</a></nav>
+<script>
+try {
+    const path = new URLSearchParams(location.search).get('path');
+    if (!path || !/^\/(?!\/)/.test(path)) throw Error();
+    const origin = 'https://nataliagelitashvili.github.io';
+    const url = new URL(path, origin);
+    if (url.origin !== origin || url.username || url.password) throw Error();
+    const direct = document.querySelector('#direct');
+    direct.href = url.href;
+    direct.hidden = false;
+    const frame = document.createElement('iframe');
+    frame.title = 'საგანმანათლებლო თამაში';
+    frame.allowFullscreen = true;
+    frame.src = url.href;
+    document.body.append(frame);
+} catch {
+    document.body.append('თამაშის მისამართი არასწორია.');
+}
+</script></html>

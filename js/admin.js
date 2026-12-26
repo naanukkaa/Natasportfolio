@@ -527,7 +527,18 @@ async function openForm(table, id = null) {
                     >
                 </label>
             `
-            : `
+                        : `
+                <label>
+                    თამაშის ბმული (მხოლოდ საგანმანათლებლო თამაშებისთვის)
+
+                    <input
+                        type="url"
+                        name="game_url"
+                        value="${esc(row.game_url || '')}"
+                        placeholder="https://nataliagelitashvili.github.io/Alphabet-game/"
+                    >
+                </label>
+
                 <label>
                     წელი
 
@@ -550,6 +561,7 @@ async function openForm(table, id = null) {
                     </span>
                 </label>
             `;
+
 
         /* ---------- Main form ---------- */
             const categoryOptions = CATEGORIES[table]
@@ -820,7 +832,9 @@ async function save(e) {
 
             data.year = year ? Number(year) : null;
             data.featured = form.elements.featured.checked;
+            data.game_url = form.elements.game_url.value.trim() || null;
         }
+
 
         /* ---------- Image uploads ---------- */
 
