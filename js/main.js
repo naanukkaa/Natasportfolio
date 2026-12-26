@@ -432,6 +432,7 @@ function getCategoryKey(category) {
 
 function translateCategory(category) {
     const translations = {
+        games: { ka: "საგანმანათლებლო თამაშები", en: "Educational Games" },
         stem: {
             ka: "STEAM",
             en: "STEAM"
@@ -472,7 +473,17 @@ function getCategoryClass(category) {
 // NEWS AND PROJECT CARDS
 // ========================================
 
-function createCard(item, url) {
+function gamePage(raw) {
+    try {
+        const u = new URL(raw);
+        if (u.origin !== "https://nataliagelitashvili.github.io" ||
+            u.username || u.password || u.pathname.startsWith("//")) return "";
+        return "game.html?path=" + encodeURIComponent(u.pathname + u.search + u.hash);
+    } catch { return ""; }
+}
+
+function createCard(item, url, isProject = false) {
+    const play = isProject && item.category === "games" ? gamePage(item.game_url) : "";
     const title =
         item[`title_${lang}`] ||
         item.title_ka ||
@@ -495,7 +506,7 @@ function createCard(item, url) {
     const categoryClass = getCategoryClass(category);
 
     return `
-        <a class="card" href="${esc(url)}">
+        <a class="card" href="${esc(play || url)}" ${play ? 'target="_blank" rel="noopener"' : ""}>
 
             <div class="img">
 
@@ -524,6 +535,7 @@ function createCard(item, url) {
                 <h3>${esc(title)}</h3>
 
                 <p>${esc(description)}</p>
+                ${play ? `<span class="btn" style="display:inline-flex;margin-top:12px;background:#101d32;color:white;padding:10px 16px;border-radius:8px">▶ ${lang === "ka" ? "თამაშის დაწყება" : "Play game"}</span>` : ""}
 
             </div>
 
@@ -648,7 +660,7 @@ async function loadList(element, table, filters, url) {
         element.innerHTML = data.map(item => {
             const itemUrl = `${url}${encodeURIComponent(item.id)}`;
 
-            return createCard(item, itemUrl);
+            return createCard(item, itemUrl, isProjects);
         }).join("");
 
         // Homepage news slider only.
@@ -687,6 +699,17 @@ function loadNews() {
 }
 
 function loadProjects() {
+    const list = document.getElementById("projects");
+    if (list && !list.dataset.initializedGames) {
+        list.dataset.initializedGames = "1";
+        if (new URLSearchParams(location.search).get("category") === "games") {
+            list.dataset.cat = "games";
+            document.querySelectorAll(".filters button").forEach(b => {
+                b.classList.toggle("on", b.dataset.f === "games");
+                b.setAttribute("aria-pressed", String(b.dataset.f === "games"));
+            });
+        }
+    }
     const box = document.getElementById("projects");
 
     return loadList(
